@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Meaning of Life</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --dark: #0d0d0d;
+      --text: #e8e0d0;
+      --muted: #9a9080;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 35%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 25%, rgba(255,255,255,0.4) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(transparent, var(--dark));
+    }
+
+    .glow-circle {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, var(--gold) 50%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(var(--gold), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* Sections */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 2rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #fff;
+    }
+
+    h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Pillars grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .pillar {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .pillar:hover {
+      border-color: rgba(201,168,76,0.5);
+      transform: translateY(-4px);
+    }
+
+    .pillar-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Quote */
+    .quote-section {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(rgba(201,168,76,0.04), transparent);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      color: #fff;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.5;
+    }
+
+    cite {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* Final answer */
+    .answer {
+      text-align: center;
+      padding: 6rem 2rem;
+    }
+
+    .answer-box {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 16px;
+      padding: 3rem 4rem;
+      margin: 2rem 0;
+    }
+
+    .answer-box .number {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .answer-box .label {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="glow-circle"></div>
+    <p class="eyebrow">An Eternal Question</p>
+    <h1>The Meaning<br>of Life</h1>
+    <p class="hero-sub">
+      Humanity has asked this question since the first campfire. Philosophers, saints, scientists, and poets have all reached for an answer. Here is what we've found.
+    </p>
+    <div class="scroll-hint">Explore</div>
+  </section>
+
+  <!-- The Question -->
+  <section>
+    <div class="divider"></div>
+    <h2>Why do we <em>ask</em>?</h2>
+    <p>
+      The very act of asking what is the meaning of life? sets us apart. No other creature pauses mid-existence to question the point of its own being. That impulse — restless, relentless, beautiful — may itself be a clue.
+    </p>
+    <p>
+      To ask is to already be awake. And being awake, fully present to the mystery, is perhaps the first and most honest step toward an answer.
+    </p>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-section">
+    <blockquote>
+      The purpose of life is to live it, to taste experience to the utmost, to reach out eagerly and without fear for newer and richer experience.
+    </blockquote>
+    <cite>— Eleanor Roosevelt</cite>
+  </div>
+
+  <!-- Pillars -->
+  <section>
+    <div class="divider"></div>
+    <h2>What the great traditions <em>tell us</em></h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🏛️</div>
+        <h3>Philosophy</h3>
+        <p>Aristotle called it <em>eudaimonia</em> — flourishing. Not happiness as pleasure, but as the full expression of your potential.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🕊️</div>
+        <h3>Spirituality</h3>
+        <p>Most traditions converge: love, compassion, and union with something greater than oneself. The self dissolving into meaning.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🔬</div>
+        <h3>Science</h3>
+        <p>We are the universe becoming aware of itself. Thirteen billion years of cosmic evolution produced beings who can wonder — and that is extraordinary.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">❤️</div>
+        <h3>Connection</h3>
+        <p>Study after study finds the same thing: deep relationships are the strongest predictor of a life felt as meaningful. We need each other.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎨</div>
+        <h3>Creation</h3>
+        <p>To make something — art, a meal, a child, a business, a garden — is to impose meaning on chaos. Creators rarely ask why life matters.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⚡</div>
+        <h3>Presence</h3>
+        <p>The Zen answer: chop wood, carry water. Meaning is not found at the end of a search. It lives inside the full attention you bring to right now.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Second quote -->
+  <div class="quote-section">
+    <blockquote>
+      He who has a why to live can bear almost any how.
+    </blockquote>
+    <cite>— Friedrich Nietzsche</cite>
+  </div>
+
+  <!-- Our answer -->
+  <section class="answer">
+    <div class="divider"></div>
+    <h2>Our <em>answer</em></h2>
+    <p style="max-width:600px; margin: 0 auto 2rem;">
+      There is the famous joke — the answer is 42. But behind the joke is a profound truth: the answer only makes sense when you understand the question. And the question is yours alone to define.
+    </p>
+    <div class="answer-box">
+      <div class="number">42</div>
+      <div class="label">The answer to everything</div>
+    </div>
+    <p style="max-width:600px; margin: 2rem auto 0;">
+      The meaning of life is not a destination you arrive at. It is the quality of attention you bring to the journey — to love, to work, to loss, to wonder. It is something you <em>live</em>, not something you find.
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2026 &nbsp;·&nbsp; life.nita.digital &nbsp;·&nbsp; An endless question, beautifully worth asking.
+  </footer>
+
+</body>
+</html>
